@@ -1,0 +1,413 @@
+%
+%Academic CV LaTeX Template
+% Author: Dubasi Pavan Kumar
+% LinkedIn: https://www.linkedin.com/in/im-pavankumar/
+% License: MIT
+%
+% For errors, suggestions, or improvements, please contact:
+% Email: pavankumard.pg19.ma@nitp.ac.in
+%
+
+
+
+\documentclass[a4paper,11pt]{article}
+
+% Package imports
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\setlength{\multicolsep}{0pt} 
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+
+% Hyperlink setup (moved after fancyhdr to address warning)
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Custom box settings
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}} 
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm]}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+% Commands for icon sizing and positioning
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
+
+% Font options
+\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
+\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
+\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
+\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
+\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
+\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
+\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
+\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
+\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
+
+\begin{document}
+\headerfontii
+% Header
+\begin{center}
+    {\Huge\textbf{TAPAJIT CHANDRA PAUL}}
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \small{
+    +8801771410687 | \href{mailto:paultapojit@gmail.com}{paultapojit@gmail.com} | 
+    \href{https://tapojit047.github.io/}{https://tapojit047.github.io}
+    }
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \small{
+    \socialicon{\faLinkedin} \href{https://www.linkedin.com/in/tapajit-chandra-paul/}{Tapajit Chandra Paul} | 
+    \socialicon{\faGithub} \href{https://github.com/tapojit047}{tapojit047} 
+    }
+\end{center}
+\vspace{-6mm}
+\begin{center}
+    \small{House: 09, Sector: 10, Uttara, Dhaka, Bangladesh}
+\end{center}
+
+\vspace{-4mm}
+
+
+\section{\textbf{Education}}
+\vspace{1mm}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{University of North Texas}{Denton, Texas}
+{PhD in Computer Science and Engineering}{Fall 2025 - Present}
+\resumeItemListStart
+% \item CGPA: 4.00/4.00
+\resumeItemListEnd
+
+\resumeSubheading
+{Chittagong University of Engineering and Technology}{Chittagong, Bangladesh}
+{Bachelor of Science in Computer Science and Engineering}{2022}
+\resumeItemListStart
+% \item CGPA: 3.30/4.00
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+% \vspace{-6mm}
+
+% \section{\textbf{Research Interests}}
+% \vspace{1mm}
+% \small{
+% Cloud Computing,  Systems Virtualization, Cloud-Native Systems, Software Engineering, Distributed Systems, Software Security, DevOps
+% }
+
+% \section{\textbf{Research Experience}}
+% \vspace{1mm}
+% \resumeSubHeadingListStart
+%   \resumeSubheading
+%       {Undergraduate Thesis}{Chittagong, Bangladesh}
+%       {}
+%       {July 2020 - July 2022}
+%       \vspace{-1mm} % Adjusts spacing between the title and the next section
+%       {\textit{A Reinforcement Learning-based Hybrid Routing Protocol in Delay Tolerant Networks} \\
+%       \vspace{-2mm} % Fine-tunes the spacing for this specific text
+%       }
+%       \begin{flushleft}
+%       \small
+%       \setlength{\baselineskip}{1.4em}
+%       A Hybrid DTN routing protocol was proposed that dynamically selects between two existing protocols, Epidemic and Spray \& Wait, based on network scenarios using the UCB algorithm of reinforcement learning. The protocol was validated through simulations, demonstrating significant performance improvements in terms of delivery ratio and latency.
+%       \end{flushleft}
+% \resumeSubHeadingListEnd
+
+\vspace{-6mm}
+
+\section{\textbf{Professional Experience}}
+\resumeSubHeadingListStart
+\vspace{1mm}
+\resumeSubheading
+    {University of North Texas [\href{https://www.unt.edu}{link}]}{Denton, Texas}
+    {\textbf{Graduate Research/Teaching Assistant}}{Sep 2025 - Present}
+    \vspace{1mm}
+      \begin{flushleft} % Ensures proper paragraph alignment
+      \small
+      Working as a Research Assistant in the \textbf{High Performance Cloud Computing Lab} [\href{https://hpcclab.org/}{link}].
+      \end{flushleft}
+      \vspace{-4mm}
+\resumeItemListStart
+    \item Researching systems to simplify and enhance cloud-native application development across the edge–cloud continuum.
+\resumeItemListEnd
+
+\vspace{1mm}
+\vspace{1mm}
+\resumeSubheading
+    {AppsCode Ltd. [\href{https://www.appscode.com}{link}]}{Dhaka, Bangladesh}
+    {\textbf{Senior Software Engineer}}{Dec 2024 - June 2025}
+    \vspace{1mm}
+      \begin{flushleft} % Ensures proper paragraph alignment
+      \small
+      A subsidiary company of AppsCode Inc, USA. An Integrated platform for collaborative coding, testing \& deploying containerized apps.
+      \end{flushleft}
+      \vspace{-4mm}
+\resumeItemListStart
+    \item Leading the development of KubeVault, a secret management operator for Kubernetes.
+    \item Leading the development and maintenance of Apache Druid Database support in KubeDB, a database management operator for Kubernetes.
+\resumeItemListEnd
+
+\vspace{1mm}
+
+\resumeSubheading
+    {\textbf{AppsCode Ltd.}}{Dhaka, Bangladesh}
+    {\textbf{Software Engineer}}{Nov 2022 - Nov 2024}
+    \vspace{1mm}
+\resumeItemListStart
+    \item Worked with and developed various Kubernetes controller tools to utilize Kubernetes services.
+    \item Worked on building Managed Database Solution (DBaaS) as part of the ByteBuilders project, a web based console for managing Kubernetes clusters.
+    \item Contributed and worked with many open-source projects, including Kubernetes, Docker, Cluster-API, Helm, Crossplane, Upbound, etc.
+    
+    \item Conducted Webinars [\href{https://www.youtube.com/playlist?list=PL48XB8ICDBjfquJB15RH8mf9W7aOCMFrb}{link}] and write blogs [\href{https://appscode.com/blog/post/virtual-secrets-v2025.3.14/}{link}] to showcase new features of AppsCode's products to clients.
+    \item \textit{Technology used: Golang, Kubernetes, Docker, FluxCD, Bash Scripting Language, Azure, AWS, GCP, Apache Druid, HashiCorp Vault.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+% \vspace{-4mm}
+
+% \section{\textbf{Test Scores}}
+% \vspace{1mm}
+% \begin{itemize}[leftmargin=*, labelsep=0.5mm]
+%     \item \textbf{International English Language Testing System (IELTS)} \\[0.8mm] % Add spacing here
+%     Band Score: 8.0 (Listening-9.0, Reading-8.5, Speaking-7.0, Writing-6.5)
+%     \vspace{1mm} % Adjust spacing between items if needed
+%     \item \textbf{Graduate Record Examinations (GRE)} \\[0.8mm] % Add spacing here
+%     Score: 316 (Quantitative-163 [\textbf{63rd percentile}], Verbal-153, AWA-3.5)
+% \end{itemize}
+
+\vspace{-4mm}
+\section{\textbf{Competitive Programming Experience}}
+\vspace{2mm}
+\begin{itemize}[leftmargin=*, labelsep=0.1mm, itemsep=0.3mm]
+    \item \textbf{Expert} at Codeforces with maximum rating of 1816. (CF handle: \href{https://codeforces.com/profile/Tapojit047}{Tapojit047}).
+    \item Solved around 2500 problems on various online judges.
+    \item 2nd Runner Up, RMSTU Bangabandhu Online Chittagong Divisional Programming Contest – 2021 [\href{https://toph.co/c/rmstu-bangabandhu-online-divisional-2021/standings}{link}]  (Team: CUET\_Team\_3).
+    \item 2nd Runner Up, Tech Carnival – 1.0 Chittagong Divisional Programming Contest – 2021 [\href{https://toph.co/c/tech-carnival-1-0/standings}{link}] (Team: CUET\_Team\_3).
+\end{itemize}
+
+\vspace{2mm}
+% \newpage
+\vspace*{-3mm}
+\section{\textbf{Open Source Contributions}}
+\vspace{2mm}
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=0pt]
+    \item kubernetes-sigs/cluster-api-provider-azure (\href{https://github.com/kubernetes-sigs/cluster-api-provider-azure/pull/3974}{pull-request}, \href{https://github.com/kubernetes-sigs/cluster-api-provider-azure/issues?q=is%3Aissue+author%3Atapojit047+}{issues})
+    
+    \item apache/druid (\href{https://github.com/apache/druid/pull/16209}{pull-request}, 
+    \href{https://github.com/apache/druid/issues/16148}{issues})
+    
+    \item kubedb/apimachinery (\href{https://github.com/kubedb/apimachinery/pulls?q=is%3Apr+is%3Aclosed+author%3Atapojit047}{pull-request})
+    
+    \item kubedb/db-client-go (\href{https://github.com/kubedb/db-client-go/pulls?q=is%3Apr+is%3Aclosed+author%3Atapojit047}{pull-request})
+    
+    \item kubedb/docs (\href{https://github.com/kubedb/docs/pulls?q=is%3Apr+is%3Aclosed+author%3Atapojit047}{pull-request})
+
+    
+    \item Conducted TechTalks and Webinars (\href{https://www.youtube.com/playlist?list=PL48XB8ICDBjfquJB15RH8mf9W7aOCMFrb}{link})
+\end{itemize}
+
+% \vspace{-6mm}
+
+% \vspace{-6mm}
+
+
+% \vspace{-4mm}
+
+\section{\textbf{Project Experience}}
+\vspace{1mm}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+    {KubeDB [\href{https://kubedb.com/}{website}]}{}
+    {\href{https://github.com/kubedb}{https://github.com/kubedb}}{Nov 2023 - Present}
+    \vspace{1.6mm}
+      \begin{flushleft} 
+      \small
+      A cloud-native database management solution for Kubernetes. It simplifies and automates provisioning, backup, recovery, failure detection for various popular databases.
+      \end{flushleft}
+      \vspace{-2mm}
+\resumeItemListStart
+    \item Worked on the addition of Apache Druid database support from scratch.
+    \item Added support for autoscaling of compute resources (cpu \& memory) and storage for Druid clusters.
+    \item Developed support for monitoring using Prometheus \& Grafana and Backup \& Restore for Apache Druid clusters.
+    \item Added TLS management features such as adding or removing TLS, rotating certificates, or changing issuers for the databases deployed using KubeDB.
+    \item Developed controllers for features including automated version upgrades, horizontal and vertical scaling, volume expansion, smart restart, reconfiguring, etc for Druid.
+    \item Wrote comprehensive end-to-end (e2e) testing scenarios, covering various corner cases to ensure the robustness and reliability of the implemented solutions.
+\resumeItemListEnd
+
+\vspace{1.6mm}
+
+\resumeSubheading
+    {\textbf{AppsCode Container Engine}}{}
+    {\href{https://github.com/appscode-cloud}{https://github.com/appscode-cloud}}{Feb 2023 - Nov 2023}
+    \vspace{1.6mm}
+      \begin{flushleft} 
+      \small
+      A web-based console for managing Kubernetes clusters i.e. provisioning or upgrading clusters, deploying or maintaining stateful or stateless applications, managing production databases etc. across various clouds.
+      \end{flushleft}
+      \vspace{-2mm}
+\resumeItemListStart
+    \item Developed backend functionality to facilitate the management of Azure Kubernetes Service (AKS) clusters.
+    \item Developed API for automating the creation and deletion of AKS clusters using Cluster-API.
+    \item Automated the installation of cluster components using GitOps tool FluxCD.
+    \item Created backend functionality for deploying different databases on dedicated or shared nodes in AKS clusters using KubeDB.
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-4mm}
+
+\section{\textbf{Computing Skills}}
+\vspace{2mm}
+ \resumeHeadingSkillStart
+  \resumeSubItem{Programming Languages:}
+    { C, C++, Golang, Bash Scripting Language, LaTex}
+  \resumeSubItem{Container Technologies: }
+    {Docker, Kubernetes}
+  \resumeSubItem{Version Control: }
+    {git}
+  \resumeSubItem{Database: }
+    {MySQL}
+\resumeSubItem{Cloud Computing: }
+    {Azure, GCP, AWS, Linode, etc}
+  \resumeSubItem{Operating Systems: }
+    {Linux, Windows}
+ \resumeHeadingSkillEnd
+
+\vspace{2mm}
+\section{\textbf{Activities}}
+\vspace{2mm}
+\resumeSubHeadingListStart
+\resumeProject
+  {CUET Computer Club}
+  {Organizing Secretary}
+  {July 2021 - July 2022}{Chittagong, Bangladesh}
+  \vspace{2mm}
+\resumeItemListStart
+  \item Conducted classes and provided mentorship to approximately 300 junior students in Competitive Programming as well as Data Structures \& Algorithms. 
+  \item Lead Organizing team of various intra-university programming contests and contributed as problem-setter and judge.
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\end{document}
